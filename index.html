@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Al-Quran Hadis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.2;
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(6, 95, 70, 0.3);
+    }
+    .card-glow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    .section-card {
+      border-left: 4px solid #059669;
+    }
+    .geometric-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.05'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #059669 #e5e7eb;
+    }
+    .scroll-container::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scroll-container::-webkit-scrollbar-track {
+      background: #e5e7eb;
+      border-radius: 3px;
+    }
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #059669;
+      border-radius: 3px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-emerald-50 geometric-pattern">
+  <div id="app-container" class="h-full overflow-auto scroll-container"><!-- Header -->
+   <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-2">
+      <svg class="w-10 h-10" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2" opacity="0.3" /> <path d="M50 15 L50 85 M25 50 L75 50 M30 30 L70 70 M70 30 L30 70" stroke="currentColor" stroke-width="1.5" opacity="0.5" /> <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="2" /> <text x="50" y="58" text-anchor="middle" fill="currentColor" font-size="20" font-family="Amiri">
+        ۞
+       </text>
+      </svg>
+      <h1 id="main-title" class="text-2xl md:text-3xl font-bold tracking-wide" style="font-family: 'Plus Jakarta Sans', sans-serif;">Media Pembelajaran Al-Qur'an Hadis</h1>
+     </div>
+     <p id="subtitle" class="text-emerald-100 text-sm md:text-base opacity-90">Amal Saleh dan Kerja Sama dalam Kebaikan</p>
+     <div class="mt-4 flex items-center justify-center gap-2 text-xs text-emerald-200"><span class="px-3 py-1 bg-white/10 rounded-full">📖 Tafsir Jalalain</span> <span class="px-3 py-1 bg-white/10 rounded-full">🕌 3 Surah</span>
+     </div>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm shadow-md py-4 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex flex-wrap gap-2 justify-center"><button onclick="showView('ayat')" id="tab-ayat" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-105"> 📖 Tafsir Ayat </button> <button onclick="showView('categories')" id="tab-categories" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800 transition-all duration-300 hover:scale-105 hover:bg-emerald-200"> 👥 3 Kelompok Masuk Surga </button>
+     </div><!-- Surah tabs (shown when in ayat view) -->
+     <div id="surah-tabs" class="flex flex-wrap gap-2 justify-center mt-3"><button onclick="showAyat(0)" id="tab-surah-0" class="surah-tab tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-105"> 📗 Al-Baqarah: 148 </button> <button onclick="showAyat(1)" id="tab-surah-1" class="surah-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800 transition-all duration-300 hover:scale-105 hover:bg-emerald-200"> 📘 Fatir: 32 </button> <button onclick="showAyat(2)" id="tab-surah-2" class="surah-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800 transition-all duration-300 hover:scale-105 hover:bg-emerald-200"> 📙 An-Nahl: 97 </button>
+     </div><!-- Category tabs (shown when in categories view) -->
+     <div id="category-tabs" class="flex flex-wrap gap-2 justify-center mt-3" style="display:none;"><button onclick="showCategory(0)" id="tab-category-0" class="category-tab tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-105"> ⚖️ Perbandingan Lengkap </button> <button onclick="showCategory(1)" id="tab-category-1" class="category-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800 transition-all duration-300 hover:scale-105 hover:bg-emerald-200"> 📖 Rincian per Poin </button>
+     </div>
+    </div>
+   </nav><!-- Content Area -->
+   <main class="max-w-4xl mx-auto px-4 py-6 pb-12">
+    <div id="content-area" class="fade-in"><!-- Content will be injected here -->
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-emerald-800 text-white py-6 px-4 mt-auto">
+    <div class="max-w-4xl mx-auto text-center">
+     <p class="text-emerald-200 text-sm">Media Pembelajaran Al-Qur'an Hadis</p>
+     <p class="text-emerald-300 text-xs mt-1">Sumber: Tafsir Jalalain</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "Media Pembelajaran Al-Qur'an Hadis",
+      subtitle: "Amal Saleh dan Kerja Sama dalam Kebaikan",
+      primary_color: "#065f46",
+      secondary_color: "#ecfdf5",
+      text_color: "#1f2937",
+      accent_color: "#059669",
+      surface_color: "#ffffff"
+    };
+
+    let config = { ...defaultConfig };
+    let currentAyat = 0;
+    let currentView = 'ayat';
+    let currentCategory = 0;
+
+    const categoryData = [
+      {
+        poin: "a",
+        judul: "Berdasarkan Kuantitas Amal",
+        zalimun: "Orang yang lebih banyak kesalahannya",
+        muqtasid: "Orang yang seimbang antara kesalahan dan kebaikan",
+        sabiqun: "Orang yang lebih banyak kebaikannya"
+      },
+      {
+        poin: "b",
+        judul: "Perumpamaan Kulit dan Isi",
+        zalimun: "Sesuatu yang kulitnya lebih bagus daripada isinya",
+        muqtasid: "Kesamaan antara kulit dan isinya",
+        sabiqun: "Sesuatu yang isinya lebih baik daripada kulitnya"
+      },
+      {
+        poin: "c",
+        judul: "Konsistensi Tauhid dan Perbuatan",
+        zalimun: "Bertauhid dengan lidah, tetapi berbeda dengan sepak terjang hidupnya",
+        muqtasid: "Bertauhid, tetapi sikap hidupnya menahan diri dari perbuatan dosa dengan terpaksa",
+        sabiqun: "Bertauhid dalam hati dan dibuktikan dengan gerak langkah hidupnya"
+      },
+      {
+        poin: "d",
+        judul: "Tingkatan Dosa",
+        zalimun: "Orang yang berbuat dosa besar",
+        muqtasid: "Orang yang berbuat dosa kecil",
+        sabiqun: "Orang yang ma'sum (terlindungi) dari dosa"
+      },
+      {
+        poin: "e",
+        judul: "Hubungan dengan Al-Qur'an",
+        zalimun: "Membaca Al-Qur'an tanpa mempelajari isinya, apalagi mengamalkannya",
+        muqtasid: "Membaca dan mengetahui (memahami) isi Al-Qur'an",
+        sabiqun: "Membaca, mengetahui, dan mengamalkan Al-Qur'an"
+      },
+      {
+        poin: "f",
+        judul: "Tingkat Pengetahuan",
+        zalimun: "Orang yang jahil (bodoh/tidak berpengetahuan)",
+        muqtasid: "Orang yang suka belajar",
+        sabiqun: "Orang yang alim (memiliki ilmu yang mendalam)"
+      },
+      {
+        poin: "g",
+        judul: "Posisi Menuju Tuhan",
+        zalimun: "Orang-orang yang masy'amah (berjalan di sebelah kiri, tersesat)",
+        muqtasid: "Orang yang maimanah (menempuh jalan kanan, jalan lurus)",
+        sabiqun: "Orang yang tampil ke muka mendekati Tuhan"
+      },
+      {
+        poin: "h",
+        judul: "Proses Masuk Surga",
+        zalimun: "Setelah dihisab masuk ke neraka (lalu keluar kemudian masuk surga)",
+        muqtasid: "Setelah dihisab masuk surga",
+        sabiqun: "Masuk surga tanpa melalui hisab (perhitungan amal)"
+      },
+      {
+        poin: "i",
+        judul: "Proses Taubat",
+        zalimun: "Orang yang tidak mau berhenti berbuat maksiat",
+        muqtasid: "Orang yang merasa menyesal dan bertobat",
+        sabiqun: "Orang yang menyesal, bertobat, dan tobatnya diterima Allah"
+      },
+      {
+        poin: "j",
+        judul: "Pengamalan Al-Qur'an",
+        zalimun: "Mengambil Al-Qur'an, tetapi tidak mengamalkannya",
+        muqtasid: "Mengambil Al-Qur'an dan mengamalkannya",
+        sabiqun: "Mengambil Al-Qur'an untuk diamalkan dan mengajak orang lain mengamalkannya"
+      }
+    ];
+
+    const ayatData = [
+      {
+        surah: "Al-Baqarah",
+        ayat: "148",
+        icon: "📗",
+        arabic: "وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا ۖ فَاسْتَبِقُوا الْخَيْرَاتِ ۚ أَيْنَ مَا تَكُونُوا يَأْتِ بِكُمُ اللَهُ جَمِيعًا ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        arti: "Dan setiap umat mempunyai kiblat yang dia menghadap kepadanya. Maka berlomba-lombalah kamu dalam kebaikan. Di mana saja kamu berada, pasti Allah akan mengumpulkan kamu semuanya. Sungguh, Allah Mahakuasa atas segala sesuatu.",
+        penjelasan: [
+          "Ayat ini menjelaskan bahwa setiap umat memiliki arah kiblat masing-masing dalam ibadahnya. Namun yang terpenting adalah berlomba-lomba dalam kebaikan.",
+          "Perintah untuk berlomba dalam kebaikan (fastabiqul khairat) merupakan anjuran untuk bersegera melakukan amal saleh dan tidak menunda-nunda kebaikan.",
+          "Allah SWT menegaskan kekuasaan-Nya untuk mengumpulkan semua manusia pada hari kiamat, di mana pun mereka berada."
+        ],
+        tafsirJalalain: [
+          "(Dan bagi tiap-tiap umat) yakni umat dari umat-umat yang ada (ada kiblatnya) ada arah yang ia menghadap kepadanya (yang ia menghadap kepadanya) maksudnya kiblat itu. Maka orang-orang Yahudi menghadap ke Baitul Maqdis, dan orang-orang Kristen menghadap ke arah timur.",
+          "(Maka berlomba-lombalah kamu dalam kebaikan) bersegeralah kamu menuju kebaikan dengan mengerjakan amal-amal saleh dan mengikuti kebenaran.",
+          "(Di mana saja kamu berada pasti Allah akan mengumpulkan kamu semuanya) pada hari kiamat untuk pembalasan. (Sesungguhnya Allah atas segala sesuatu Maha Kuasa) termasuk mengumpulkan kamu sekalipun jasad-jasadmu telah bercerai-berai."
+        ],
+        asbabunNuzul: "Ayat ini turun berkaitan dengan perpindahan kiblat dari Baitul Maqdis ke Ka'bah. Sebagian orang Yahudi berkata kepada kaum muslimin bahwa mereka telah mengikuti kiblat Yahudi dan akan mengikuti agama mereka. Maka Allah menurunkan ayat ini untuk menjelaskan bahwa setiap umat memiliki kiblatnya masing-masing, dan yang terpenting adalah berlomba dalam kebaikan.",
+        mufradat: [
+          { kata: "وِجْهَةٌ", arti: "Arah/kiblat", penjelasan: "Arah yang dituju saat beribadah" },
+          { kata: "مُوَلِّيهَا", arti: "Menghadapnya", penjelasan: "Mengarahkan diri kepadanya" },
+          { kata: "فَاسْتَبِقُوا", arti: "Berlomba-lombalah", penjelasan: "Bersegera dan berpacu" },
+          { kata: "الْخَيْرَاتِ", arti: "Kebaikan-kebaikan", penjelasan: "Segala bentuk amal saleh" },
+          { kata: "جَمِيعًا", arti: "Semuanya", penjelasan: "Seluruhnya tanpa terkecuali" },
+          { kata: "قَدِيرٌ", arti: "Mahakuasa", penjelasan: "Memiliki kekuasaan penuh" }
+        ]
+      },
+      {
+        surah: "Fatir",
+        ayat: "32",
+        icon: "📘",
+        arabic: "ثُمَّ أَوْرَثْنَا الْكِتَابَ الَّذِينَ اصْطَفَيْنَا مِنْ عِبَادِنَا ۖ فَمِنْهُمْ ظَالِمٌ لِنَفسِهِ وَمِنْهُمْ مُقْتَصِدٌ وَمِنْهُمْ سَابِقٌ بِالْخَيْرَاتِ بِإِذْنِ اللَّهِ ۚ ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ",
+        arti: "Kemudian Kitab itu Kami wariskan kepada orang-orang yang Kami pilih di antara hamba-hamba Kami, lalu di antara mereka ada yang menzalimi dirinya sendiri, ada yang pertengahan, dan ada (pula) yang lebih dahulu berbuat kebaikan dengan izin Allah. Yang demikian itu adalah karunia yang besar.",
+        penjelasan: [
+          "Ayat ini menjelaskan bahwa Al-Qur'an diwariskan kepada umat Islam sebagai umat pilihan Allah SWT.",
+          "Allah membagi manusia menjadi tiga golongan dalam merespons Al-Qur'an: yang zalim terhadap diri sendiri, yang pertengahan, dan yang berlomba dalam kebaikan.",
+          "Golongan yang paling utama adalah mereka yang bersegera dalam kebaikan (sabiqun bil khairat) dengan izin Allah."
+        ],
+        tafsirJalalain: [
+          "(Kemudian Kami wariskan kitab itu) yakni Al-Qur'an (kepada orang-orang yang Kami pilih) Kami sucikan (di antara hamba-hamba Kami) yaitu umat Muhammad ﷺ.",
+          "(Lalu di antara mereka ada yang menganiaya dirinya sendiri) dengan mengerjakan sebagian dosa. (Dan di antara mereka ada yang pertengahan) yaitu yang mengerjakan amalan-amalan wajib dan meninggalkan yang haram saja. (Dan di antara mereka ada yang berlomba dengan kebaikan-kebaikan) dengan mengerjakan amalan-amalan sunah selain amalan-amalan wajib (dengan izin Allah) dengan kehendak-Nya.",
+          "(Yang demikian itu) yakni pewaris kitab tersebut (adalah karunia yang besar) dari Allah kepada mereka. Ketiga golongan ini semuanya masuk surga."
+        ],
+        asbabunNuzul: "Ayat ini turun untuk menjelaskan kedudukan umat Muhammad ﷺ sebagai pewaris Al-Qur'an. Para ulama berbeda pendapat mengenai makna tiga golongan tersebut. Pendapat yang masyhur menyatakan bahwa ketiganya adalah golongan umat Islam dengan tingkatan amal yang berbeda, namun semuanya akan masuk surga karena keimanan mereka.",
+        mufradat: [
+          { kata: "أَوْرَثْنَا", arti: "Kami wariskan", penjelasan: "Memberikan sebagai warisan" },
+          { kata: "اصْطَفَيْنَا", arti: "Kami pilih", penjelasan: "Kami sucikan dan muliakan" },
+          { kata: "ظَالِمٌ لِنَفْسِهِ", arti: "Menzalimi dirinya", penjelasan: "Berbuat dosa yang merugikan diri sendiri" },
+          { kata: "مُقْتَصِدٌ", arti: "Pertengahan", penjelasan: "Moderat, tidak berlebihan" },
+          { kata: "سَابِقٌ بِالْخَيْرَاتِ", arti: "Berlomba dalam kebaikan", penjelasan: "Bersegera mengerjakan amal saleh" },
+          { kata: "الْفَضْلُ الْكَبِيرُ", arti: "Karunia yang besar", penjelasan: "Anugerah yang agung dari Allah" }
+        ]
+      },
+      {
+        surah: "An-Nahl",
+        ayat: "97",
+        icon: "📙",
+        arabic: "مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ وَهُوَ مُؤمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ",
+        arti: "Barangsiapa mengerjakan kebajikan, baik laki-laki maupun perempuan dalam keadaan beriman, maka pasti akan Kami berikan kepadanya kehidupan yang baik dan akan Kami beri balasan dengan pahala yang lebih baik dari apa yang telah mereka kerjakan.",
+        penjelasan: [
+          "Ayat ini memberikan jaminan dari Allah bahwa siapa pun yang beramal saleh dengan landasan iman, akan diberi kehidupan yang baik di dunia dan balasan yang lebih baik di akhirat.",
+          "Kehidupan yang baik (hayatan thayyibah) mencakup ketenangan hati, rezeki yang halal, dan kebahagiaan hakiki.",
+          "Ayat ini menegaskan kesetaraan laki-laki dan perempuan dalam mendapatkan pahala atas amal saleh mereka."
+        ],
+        tafsirJalalain: [
+          "(Barang siapa yang mengerjakan amal saleh) amal ketaatan kepada Allah (baik laki-laki maupun perempuan sedang ia beriman) imannya menjadi syarat diterimanya amal.",
+          "(Maka sesungguhnya akan Kami berikan kepadanya kehidupan yang baik) di dunia dengan qana'ah (merasa cukup) dan rezeki yang halal. Ada yang mengatakan dengan kebahagiaan.",
+          "(Dan sesungguhnya akan Kami beri balasan kepada mereka dengan pahala yang lebih baik dari apa yang telah mereka kerjakan) yaitu surga. Penggunaan bentuk jamak pada kata 'mereka' karena lafaz 'man' (barangsiapa) mengandung makna jamak."
+        ],
+        asbabunNuzul: "Ayat ini turun sebagai penghibur dan motivasi bagi kaum muslimin yang mengerjakan amal saleh. Pada masa itu, banyak sahabat yang hidupnya sederhana namun tetap istiqamah dalam keimanan dan amal saleh. Allah menjanjikan bahwa mereka akan mendapat kehidupan yang baik, bukan dengan ukuran materi semata, tetapi dengan ketenangan dan kebahagiaan hati.",
+        mufradat: [
+          { kata: "عَمِلَ صَالِحًا", arti: "Beramal saleh", penjelasan: "Mengerjakan perbuatan baik sesuai syariat" },
+          { kata: "ذَكَرٍ أَوْ أُنْثَىٰ", arti: "Laki-laki atau perempuan", penjelasan: "Tanpa membedakan jenis kelamin" },
+          { kata: "مُؤْمِنٌ", arti: "Beriman", penjelasan: "Memiliki keimanan yang benar" },
+          { kata: "حَيَاةً طَيِّبَةً", arti: "Kehidupan yang baik", penjelasan: "Hidup yang penuh berkah dan ketenangan" },
+          { kata: "لَنَجْزِيَنَّهُمْ", arti: "Akan Kami beri balasan", penjelasan: "Janji pasti dari Allah" },
+          { kata: "بِأَحْسَنِ", arti: "Dengan yang lebih baik", penjelasan: "Pahala yang berlipat ganda" }
+        ]
+      }
+    ];
+
+    function showView(view) {
+      currentView = view;
+      
+      // Update main tabs
+      document.getElementById('tab-ayat').classList.toggle('tab-active', view === 'ayat');
+      document.getElementById('tab-ayat').classList.toggle('bg-emerald-100', view !== 'ayat');
+      document.getElementById('tab-ayat').classList.toggle('text-emerald-800', view !== 'ayat');
+      
+      document.getElementById('tab-categories').classList.toggle('tab-active', view === 'categories');
+      document.getElementById('tab-categories').classList.toggle('bg-emerald-100', view !== 'categories');
+      document.getElementById('tab-categories').classList.toggle('text-emerald-800', view !== 'categories');
+
+      // Show/hide sub tabs
+      document.getElementById('surah-tabs').style.display = view === 'ayat' ? 'flex' : 'none';
+      document.getElementById('category-tabs').style.display = view === 'categories' ? 'flex' : 'none';
+
+      if (view === 'ayat') {
+        showAyat(0);
+      } else {
+        showCategory(0);
+      }
+    }
+
+    function showCategory(index) {
+      currentCategory = index;
+      
+      // Update category tabs
+      document.querySelectorAll('.category-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-emerald-100', 'text-emerald-800');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-emerald-100', 'text-emerald-800');
+        }
+      });
+
+      const contentArea = document.getElementById('content-area');
+      
+      if (index === 0) {
+        // Show comparison table
+        contentArea.innerHTML = `
+          <div class="fade-in space-y-6">
+            <!-- Header -->
+            <div class="text-center mb-6">
+              <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white rounded-full text-sm font-semibold shadow-lg">
+                ⚖️ Perbandingan Lengkap 10 Perspektif
+              </span>
+              <p class="text-gray-600 text-sm mt-2">Tiga kelompok yang tetap masuk surga dengan cara berbeda</p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-glow">
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white">
+                      <th class="px-4 py-3 text-left text-sm font-bold">Perspektif</th>
+                      <th class="px-4 py-3 text-left text-sm font-bold">⚠️ Zalimun Linafsih</th>
+                      <th class="px-4 py-3 text-left text-sm font-bold">⚖️ Muqtasid</th>
+                      <th class="px-4 py-3 text-left text-sm font-bold">🌟 Sabiqun Bil-Khairat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${categoryData.map((cat, i) => `
+                      <tr class="${i % 2 === 0 ? 'bg-emerald-50' : 'bg-white'} hover:bg-emerald-100 transition-colors border-b border-emerald-200">
+                        <td class="px-4 py-4 text-sm font-semibold text-emerald-700">
+                          <span class="inline-block bg-emerald-700 text-white w-8 h-8 rounded-full text-center leading-8 mr-2">${cat.poin}</span>
+                          ${cat.judul}
+                        </td>
+                        <td class="px-4 py-4 text-sm text-gray-700">${cat.zalimun}</td>
+                        <td class="px-4 py-4 text-sm text-gray-700">${cat.muqtasid}</td>
+                        <td class="px-4 py-4 text-sm text-gray-700">${cat.sabiqun}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="bg-gradient-to-r from-emerald-100 to-teal-100 rounded-2xl p-6 border border-emerald-300">
+              <div class="flex items-start gap-3 mb-3">
+                <span class="text-2xl">✨</span>
+                <div>
+                  <h3 class="text-lg font-bold text-emerald-800">Catatan Penting</h3>
+                  <p class="text-gray-700 text-sm mt-2">
+                    Ketiga kelompok ini semuanya akan masuk surga karena keyakinan mereka. Perbedaannya hanya terletak pada cara, tingkat, dan kualitas pengamalan agama mereka. Ketiga perspektif ini menunjukkan bahwa Islam sangat menghargai setiap tingkatan amal, dari yang paling minimal hingga yang paling sempurna.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Show detailed view per point
+        contentArea.innerHTML = `
+          <div class="fade-in space-y-6">
+            <!-- Header -->
+            <div class="text-center mb-6">
+              <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white rounded-full text-sm font-semibold shadow-lg">
+                📖 Rincian Perspektif
+              </span>
+            </div>
+
+            <!-- Detailed Cards -->
+            <div class="space-y-6">
+              ${categoryData.map((cat, i) => `
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-glow border-l-4 border-emerald-600">
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="inline-block bg-emerald-700 text-white w-10 h-10 rounded-full text-center leading-10 font-bold text-lg">${cat.poin}</span>
+                    <h3 class="text-lg font-bold text-emerald-800">${cat.judul}</h3>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Zalimun -->
+                    <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-4 border border-red-200">
+                      <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">⚠️</span>
+                        <h4 class="font-bold text-red-800">Zalimun Linafsih</h4>
+                      </div>
+                      <p class="text-gray-700 text-sm leading-relaxed">
+                        ${cat.zalimun}
+                      </p>
+                    </div>
+
+                    <!-- Muqtasid -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-4 border border-yellow-200">
+                      <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">⚖️</span>
+                        <h4 class="font-bold text-yellow-800">Muqtasid (Cermat)</h4>
+                      </div>
+                      <p class="text-gray-700 text-sm leading-relaxed">
+                        ${cat.muqtasid}
+                      </p>
+                    </div>
+
+                    <!-- Sabiqun -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200">
+                      <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🌟</span>
+                        <h4 class="font-bold text-green-800">Sabiqun Bil-Khairat</h4>
+                      </div>
+                      <p class="text-gray-700 text-sm leading-relaxed">
+                        ${cat.sabiqun}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Kesimpulan -->
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-700 rounded-2xl p-6 text-white shadow-lg">
+              <div class="flex items-start gap-3">
+                <span class="text-3xl">🎯</span>
+                <div>
+                  <h3 class="text-lg font-bold mb-2">Kesimpulan</h3>
+                  <p class="text-emerald-100 text-sm leading-relaxed">
+                    Sepuluh perspektif ini menunjukkan bahwa Allah Swt. dan para ulama memandang ketiga golongan dari berbagai dimensi kehidupan: moral, spiritual, intelektual, dan praktis. Semuanya tetap masuk surga, namun dengan derajat yang berbeda sesuai dengan amal dan dedikasi mereka kepada Allah.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function showAyat(index) {
+      currentAyat = index;
+      
+      // Update surah tabs
+      document.querySelectorAll('.surah-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-emerald-100', 'text-emerald-800');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-emerald-100', 'text-emerald-800');
+        }
+      });
+
+      const data = ayatData[index];
+      const contentArea = document.getElementById('content-area');
+      
+      contentArea.innerHTML = `
+        <div class="fade-in space-y-6">
+          <!-- Surah Header -->
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white rounded-full text-sm font-semibold shadow-lg">
+              ${data.icon} Surah ${data.surah} Ayat ${data.ayat}
+            </span>
+          </div>
+
+          <!-- Arabic Text Card -->
+          <div class="bg-gradient-to-br from-emerald-800 to-teal-800 rounded-2xl p-6 md:p-8 shadow-xl">
+            <div class="text-center">
+              <p class="arabic-text text-white text-2xl md:text-3xl leading-loose mb-6">
+                ${data.arabic}
+              </p>
+              <div class="w-24 h-1 bg-emerald-400/50 mx-auto rounded-full mb-4"></div>
+              <p class="text-emerald-100 text-sm md:text-base leading-relaxed italic">
+                "${data.arti}"
+              </p>
+            </div>
+          </div>
+
+          <!-- Tafsir Jalalain Section -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-glow section-card border-l-emerald-600">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">📜</span>
+              <h3 class="text-lg font-bold text-emerald-800">Tafsir Jalalain</h3>
+            </div>
+            <div class="space-y-4">
+              ${data.tafsirJalalain.map((tafsir, i) => `
+                <div class="bg-emerald-50 rounded-xl p-4 border-l-4 border-emerald-500">
+                  <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+                    <span class="font-bold text-emerald-700">${i + 1}.</span> ${tafsir}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Penjelasan Ayat Section -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-glow section-card border-l-teal-600">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">💡</span>
+              <h3 class="text-lg font-bold text-emerald-800">Penjelasan Ayat</h3>
+            </div>
+            <div class="space-y-3">
+              ${data.penjelasan.map((p, i) => `
+                <div class="flex gap-3 items-start">
+                  <span class="flex-shrink-0 w-7 h-7 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-sm font-bold">${i + 1}</span>
+                  <p class="text-gray-700 text-sm md:text-base leading-relaxed">${p}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Asbabun Nuzul Section -->
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6 shadow-lg card-glow border border-amber-200">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">📖</span>
+              <h3 class="text-lg font-bold text-amber-800">Asbabun Nuzul (Sebab Turunnya Ayat)</h3>
+            </div>
+            <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+              ${data.asbabunNuzul}
+            </p>
+          </div>
+
+          <!-- Mufradat Section -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg card-glow section-card border-l-blue-600">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">📚</span>
+              <h3 class="text-lg font-bold text-emerald-800">Mufradat (Kosakata Penting)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${data.mufradat.map(m => `
+                <div class="bg-gradient-to-r from-slate-50 to-gray-50 rounded-xl p-4 border border-gray-200 hover:shadow-md transition-shadow">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="arabic-text text-xl text-emerald-700 font-bold">${m.kata}</span>
+                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold">${m.arti}</span>
+                  </div>
+                  <p class="text-gray-600 text-sm">${m.penjelasan}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Hikmah Section -->
+          <div class="bg-gradient-to-br from-emerald-100 to-teal-100 rounded-2xl p-6 shadow-lg border border-emerald-200">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">✨</span>
+              <h3 class="text-lg font-bold text-emerald-800">Hikmah & Pelajaran</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${getHikmah(index).map(h => `
+                <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4">
+                  <span class="text-emerald-600 text-lg">🌟</span>
+                  <p class="text-gray-700 text-sm">${h}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getHikmah(index) {
+      const hikmahData = [
+        [
+          "Berlomba dalam kebaikan adalah perintah Allah yang harus diutamakan",
+          "Perbedaan tidak menghalangi untuk berbuat baik bersama",
+          "Yakin bahwa Allah akan mengumpulkan semua manusia di hari kiamat",
+          "Tidak menunda-nunda amal kebaikan"
+        ],
+        [
+          "Al-Qur'an adalah warisan agung bagi umat Islam",
+          "Setiap muslim berada dalam salah satu dari tiga golongan",
+          "Yang terbaik adalah yang berlomba dalam kebaikan",
+          "Semua golongan umat Islam akan masuk surga"
+        ],
+        [
+          "Amal saleh harus dilandasi keimanan yang benar",
+          "Laki-laki dan perempuan setara dalam mendapat pahala",
+          "Kehidupan yang baik adalah janji Allah bagi orang beriman",
+          "Balasan Allah lebih baik dari amal yang dikerjakan"
+        ]
+      ];
+      return hikmahData[index];
+    }
+
+    async function onConfigChange(newConfig) {
+      document.getElementById('main-title').textContent = newConfig.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = newConfig.subtitle || defaultConfig.subtitle;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["main_title", cfg.main_title || defaultConfig.main_title],
+        ["subtitle", cfg.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+      config = window.elementSdk.config || defaultConfig;
+    }
+
+    // Show first ayat on load
+    showAyat(0);
+    onConfigChange(config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb16cda948d6d00',t:'MTc3MDYxOTc0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
